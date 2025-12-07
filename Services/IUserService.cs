@@ -1,0 +1,11 @@
+using MyApi.Models;
+using MyApi.Models.Requests;
+
+namespace MyApi.Services;
+
+public interface IUserService
+{
+    Task<User> CreateUserAsync(CreateUserRequest request);
+    Task<List<User>> GetAllAsync();
+    Task<User?> GetByIdAsync(int id);
+}

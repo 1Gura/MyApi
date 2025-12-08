@@ -70,4 +70,14 @@ public class UsersController : ControllerBase
 
         return users is null ? NotFound() : Ok(users);
     }
+
+        // GET /api/users/users-with-spendings
+    // -------------------------
+    [HttpGet("with-total/{id}")]
+    public async Task<ActionResult<List<UserDto>>> GetUserWithTotalAsync(int id)
+    {
+        var user = await _userService.GetUserWithTotalAsync(id);
+
+        return user is null ? NotFound() : Ok(user);
+    }
 }

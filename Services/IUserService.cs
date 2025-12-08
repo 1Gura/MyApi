@@ -11,4 +11,5 @@ public interface IUserService
     Task<User?> GetByIdAsync(int id);
 
     Task<List<UserDto>?> GetUsersWithSpendingsAsync();
+    Task<UserWithTotalDto?> GetUserWithTotalAsync(int id);
 }

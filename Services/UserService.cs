@@ -67,13 +67,31 @@ public class UserService : IUserService
         .FirstOrDefaultAsync();
     }
 
-public async Task<List<UserDto>> GetUsersWithSpendingsAsync()
-{
-    var users = await _db.Users
-        .Include(u => u.Spendings)
-        .AsSplitQuery()
-        .ToListAsync();
+    public async Task<List<UserDto>?> GetUsersWithSpendingsAsync()
+    {
+        var users = await _db.Users
+            .Include(u => u.Spendings)
+            .AsSplitQuery()
+            .ToListAsync();
 
-    return users.Adapt<List<UserDto>>();
-}
+        return users.Adapt<List<UserDto>>();
+    }
+
+    public async Task<UserWithTotalDto?> GetUserWithTotalAsync(int id)
+    {
+        var user = await _db.Users
+        .Where(u => u.Id == id)
+        .Select(u => new UserWithTotalDto
+        {
+            Id = u.Id,
+            Email = u.Email,
+            FirstName = u.FirstName,
+            LastName = u.LastName,
+            TotalSpent = u.Spendings.Sum(s => (decimal?)s.Price) ?? 0
+        })
+        .FirstOrDefaultAsync();
+
+
+        return user.Adapt<UserWithTotalDto>();
+    }
 }

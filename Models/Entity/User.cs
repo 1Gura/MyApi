@@ -10,4 +10,5 @@ public class User
 
     // Навигация
     public List<Spending> Spendings { get; set; } = new();
+    public List<Transaction> Transactions { get; set; } = new();
 }

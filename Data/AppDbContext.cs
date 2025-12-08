@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyApi.Models;
-using EFCore.NamingConventions;   // ← ОБЯЗАТЕЛЬНО!
+using EFCore.NamingConventions;
+using MyApi.Data.Configurations;   // ← ОБЯЗАТЕЛЬНО!
 
 namespace MyApi.Data;
 
@@ -11,9 +12,11 @@ public class AppDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<Spending> Spendings => Set<Spending>();
+    public DbSet<Transaction> Transactions => Set<Transaction>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>().ToTable("users");
+           modelBuilder.ApplyConfiguration(new UserConfiguration());
     }
 }

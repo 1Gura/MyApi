@@ -2,16 +2,23 @@ using Microsoft.EntityFrameworkCore;
 using MyApi.Data;
 using MyApi.Models;
 using MyApi.Models.Requests;
+using MapsterMapper;
+using Mapster;
+using MyApi.Dto;
+
 
 namespace MyApi.Services;
 
 public class UserService : IUserService
 {
     private readonly AppDbContext _db;
+    private readonly IMapper _mapper;
 
-    public UserService(AppDbContext db)
+
+    public UserService(AppDbContext db, IMapper mapper)
     {
         _db = db;
+        _mapper = mapper;
     }
 
     public async Task<User> CreateUserAsync(CreateUserRequest request)
@@ -31,13 +38,42 @@ public class UserService : IUserService
 
     public async Task<List<User>> GetAllAsync()
     {
-        return await _db.Users
-            .OrderBy(u => u.Id)
-            .ToListAsync();
+        // return await _db.Users
+        //     .OrderBy(u => u.Id)
+        //     .ToListAsync();
+
+
+        var users = await _db.Users
+        .AsNoTracking()
+        .OrderBy(u => u.Id)
+        .ToListAsync();
+
+        return users;
     }
 
     public async Task<User?> GetByIdAsync(int id)
     {
         return await _db.Users.FindAsync(id);
     }
+
+    public async Task<User?> GetUserByEmail(string email)
+    {
+        return await (
+            from u in _db.Users
+            where u.Email == email
+            select u
+        )
+        .AsNoTracking()
+        .FirstOrDefaultAsync();
+    }
+
+public async Task<List<UserDto>> GetUsersWithSpendingsAsync()
+{
+    var users = await _db.Users
+        .Include(u => u.Spendings)
+        .AsSplitQuery()
+        .ToListAsync();
+
+    return users.Adapt<List<UserDto>>();
+}
 }

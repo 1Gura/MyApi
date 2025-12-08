@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Mvc;
 using MyApi.Services;
 using MyApi.Models;
 using MyApi.Data;
-using Microsoft.EntityFrameworkCore;
 using MyApi.Models.Requests;
+using MyApi.Dto;
 
 namespace MyApi.Controllers;
 
@@ -58,5 +58,16 @@ public class UsersController : ControllerBase
         var user = await _userService.GetByIdAsync(id);
 
         return user is null ? NotFound() : Ok(user);
+    }
+
+        // -------------------------
+    // GET /api/users/users-with-spendings
+    // -------------------------
+    [HttpGet("users-with-spendings")]
+    public async Task<ActionResult<List<UserDto>>> GetUsersWithSpendingsAsync()
+    {
+        var users = await _userService.GetUsersWithSpendingsAsync();
+
+        return users is null ? NotFound() : Ok(users);
     }
 }

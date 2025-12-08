@@ -104,3 +104,7 @@
 /Users/ilagura/pr/MyApi/obj/Debug/net8.0/MyApi.pdb
 /Users/ilagura/pr/MyApi/obj/Debug/net8.0/MyApi.genruntimeconfig.cache
 /Users/ilagura/pr/MyApi/obj/Debug/net8.0/ref/MyApi.dll
+/Users/ilagura/pr/MyApi/obj/Debug/net8.0/MyApi.sourcelink.json
+/Users/ilagura/pr/MyApi/bin/Debug/net8.0/Mapster.dll
+/Users/ilagura/pr/MyApi/bin/Debug/net8.0/Mapster.Core.dll
+/Users/ilagura/pr/MyApi/bin/Debug/net8.0/Mapster.DependencyInjection.dll

@@ -27,6 +27,7 @@ builder.Services.AddMapster();
 
 var app = builder.Build();
 
+
 // Custom middleware
 app.UseMiddleware<RequestLoggingMiddleware>();
 
@@ -38,6 +39,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.MapControllers();
+app.MapUsersEndpoints(); // <<< подключили
+// app.MapControllers();
 
 app.Run();
